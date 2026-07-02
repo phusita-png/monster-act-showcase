@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monster Act — AI ทำให้เสร็จเร็ว แต่คุณคือคนเซ็น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Anuphan:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F2FA;
+  --paper-deep:#EAE6F6;
+  --ink:#241B3E;
+  --ink-soft:#5A5175;
+  --violet:#6C3BF5;
+  --violet-deep:#3B2A7A;
+  --violet-night:#1E1636;
+  --stamp:#D23F2E;
+  --line-green:#06C755;
+  --card:#FFFFFF;
+  --hairline:#D9D3EC;
+  --radius:18px;
+  --maxw:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Anuphan',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:16.5px;
+}
+h1,h2,h3,.display{font-family:'Prompt',sans-serif;line-height:1.35}
+.mono{font-family:'IBM Plex Mono',monospace}
+a{color:var(--violet);text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;letter-spacing:.14em;
+  color:var(--violet);text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--violet);display:inline-block}
+h2{font-size:clamp(26px,4vw,38px);font-weight:700;margin-bottom:14px;letter-spacing:-.01em}
+.lede{color:var(--ink-soft);max-width:640px;font-size:17.5px}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,242,250,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hairline);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Prompt',sans-serif;font-weight:700;font-size:18px}
+.logo svg{width:30px;height:30px}
+.nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:500}
+.nav-links a{color:var(--ink-soft)}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--violet)}
+.nav-cta{
+  background:var(--violet);color:#fff;padding:9px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;transition:transform .15s ease;
+}
+.nav-cta:hover{transform:translateY(-1px)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:4px}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:76px 0 96px;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, #E4DBFF 0%, transparent 60%),
+    var(--paper);
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{
+  font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-.02em;
+  margin:18px 0 20px;
+}
+.hero h1 .fast{color:var(--violet)}
+.hero h1 .sign{
+  position:relative;white-space:nowrap;
+}
+.hero h1 .sign::after{
+  content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;
+  background:rgba(210,63,46,.18);z-index:-1;border-radius:3px;
+}
+.hero .lede{margin-bottom:30px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  background:var(--violet);color:#fff;font-family:'Prompt',sans-serif;font-weight:600;
+  padding:14px 28px;border-radius:999px;font-size:16px;
+  box-shadow:0 10px 26px rgba(108,59,245,.28);transition:transform .15s ease;
+  display:inline-block;
+}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{
+  color:var(--violet-deep);font-weight:600;font-size:15.5px;
+  padding:14px 10px;display:inline-flex;align-items:center;gap:8px;
+}
+.hero-proof{
+  margin-top:34px;display:flex;gap:28px;flex-wrap:wrap;
+  font-size:13.5px;color:var(--ink-soft);
+}
+.hero-proof b{display:block;font-family:'Prompt',sans-serif;font-size:20px;color:var(--ink);font-weight:700}
+
+/* phone mockup */
+.phone{
+  width:340px;max-width:100%;
+  background:#0E0B1A;border-radius:38px;padding:12px;
+  box-shadow:0 30px 70px rgba(36,27,62,.35), 0 4px 14px rgba(36,27,62,.2);
+  margin:0 auto;position:relative;
+  transform:rotate(1.5deg);
+}
+.phone-screen{background:#8E8AA3;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#EDEAF7,#E3DEF3)}
+.chat-head{
+  background:var(--violet-night);color:#fff;padding:14px 16px 12px;
+  display:flex;align-items:center;gap:10px;font-family:'Prompt',sans-serif;font-size:14px;font-weight:600;
+}
+.chat-head .dot{width:8px;height:8px;border-radius:50%;background:var(--line-green)}
+.chat-body{padding:14px 12px 18px;display:flex;flex-direction:column;gap:10px;min-height:430px}
+.bubble{
+  max-width:86%;border-radius:16px;padding:10px 13px;font-size:13px;line-height:1.6;
+}
+.bubble.user{align-self:flex-end;background:var(--line-green);color:#fff;border-bottom-right-radius:4px}
+.bubble.bot{align-self:flex-start;background:#fff;border-bottom-left-radius:4px;box-shadow:0 2px 6px rgba(36,27,62,.08)}
+.flexcard{
+  align-self:flex-start;width:92%;background:#fff;border-radius:16px;overflow:hidden;
+  box-shadow:0 6px 18px rgba(36,27,62,.14);font-size:12.5px;
+}
+.flexcard-head{
+  background:var(--violet);color:#fff;padding:9px 14px;
+  font-family:'Prompt',sans-serif;font-weight:600;font-size:13px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.flexcard-body{padding:11px 14px 6px}
+.frow{display:flex;justify-content:space-between;padding:3.5px 0;border-bottom:1px dashed #EDE9F8}
+.frow:last-child{border-bottom:none}
+.frow span:first-child{color:var(--ink-soft)}
+.frow span:last-child{font-weight:600}
+.fnote{
+  margin:8px 14px 10px;background:#F4F0FF;border-left:3px solid var(--violet);
+  padding:7px 10px;border-radius:0 8px 8px 0;font-size:11.5px;color:var(--violet-deep);
+}
+.fbtns{display:flex;gap:8px;padding:0 14px 13px}
+.fbtn{
+  flex:1;text-align:center;padding:8px 0;border-radius:9px;
+  font-family:'Prompt',sans-serif;font-weight:600;font-size:12.5px;
+}
+.fbtn.ok{background:var(--violet);color:#fff}
+.fbtn.no{background:#F0EDF9;color:var(--ink-soft)}
+
+/* stamp — signature element */
+.stamp{
+  position:absolute;right:-26px;top:44%;
+  width:150px;height:150px;border-radius:50%;
+  border:3.5px solid var(--stamp);
+  color:var(--stamp);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-family:'Prompt',sans-serif;font-weight:700;
+  transform:rotate(-14deg);
+  background:rgba(255,255,255,.55);backdrop-filter:blur(2px);
+  box-shadow:0 8px 24px rgba(210,63,46,.18);
+  animation:stampIn .5s cubic-bezier(.2,1.6,.4,1) .8s both;
+}
+.stamp::before{
+  content:"";position:absolute;inset:7px;border:1.5px solid var(--stamp);border-radius:50%;opacity:.6;
+}
+.stamp .s1{font-size:11px;letter-spacing:.22em}
+.stamp .s2{font-size:21px;line-height:1.1}
+.stamp .s3{font-size:10.5px;font-family:'IBM Plex Mono',monospace;letter-spacing:.06em}
+@keyframes stampIn{
+  0%{transform:rotate(-14deg) scale(2.4);opacity:0}
+  100%{transform:rotate(-14deg) scale(1);opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .stamp{animation:none}
+  *{transition:none!important;scroll-behavior:auto}
+}
+
+/* ---------- PAIN ---------- */
+.pain{background:var(--violet-night);color:#EDEAF7;padding:80px 0}
+.pain .eyebrow{color:#B9A6FF}
+.pain .eyebrow::before{background:#B9A6FF}
+.pain h2{color:#fff}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.pain-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius);padding:26px 24px;
+}
+.pain-card .cost{
+  font-family:'IBM Plex Mono',monospace;color:#FF9A8B;font-size:13px;
+  margin-top:12px;display:block;
+}
+.pain-card h3{font-size:18px;margin-bottom:8px;color:#fff}
+.pain-card p{font-size:14.5px;color:#C9C2E4}
+
+/* ---------- HOW (3 steps) ---------- */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;position:relative}
+.how-step{padding:0 26px;position:relative}
+.how-step + .how-step{border-left:1px solid var(--hairline)}
+.how-icon{
+  width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:18px;
+}
+.how-step:nth-child(1) .how-icon{background:#EEE8FF}
+.how-step:nth-child(2) .how-icon{background:#FFF3E8}
+.how-step:nth-child(3) .how-icon{background:#FDE8E5}
+.how-step h3{font-size:19px;margin-bottom:8px}
+.how-step p{font-size:15px;color:var(--ink-soft)}
+.how-who{
+  margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;
+  color:var(--violet-deep);background:var(--paper-deep);
+  display:inline-block;padding:4px 10px;border-radius:6px;
+}
+.how-step:nth-child(3) .how-who{background:#FDE8E5;color:var(--stamp)}
+
+/* ---------- VALUE VISIBLE (monthly guard card) ---------- */
+.guard{background:var(--paper-deep)}
+.guard-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center;margin-top:8px}
+.guard-card{
+  background:var(--card);border-radius:22px;padding:30px 30px 24px;
+  box-shadow:0 18px 50px rgba(36,27,62,.12);
+  border:1px solid var(--hairline);
+}
+.guard-card-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px;
+}
+.guard-card-head h3{font-size:18px}
+.guard-card-head span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft)}
+.guard-item{display:flex;gap:14px;padding:15px 0;border-bottom:1px dashed var(--hairline);align-items:flex-start}
+.guard-item:last-of-type{border-bottom:none}
+.guard-item .gi{font-size:20px;line-height:1.3}
+.guard-item h4{font-size:15px;font-weight:600;font-family:'Anuphan',sans-serif}
+.guard-item p{font-size:13.5px;color:var(--ink-soft)}
+.guard-item .save{
+  margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:13px;
+  color:var(--stamp);font-weight:600;white-space:nowrap;padding-top:2px;
+}
+.guard-total{
+  margin-top:14px;background:var(--violet-night);color:#fff;border-radius:14px;
+  padding:14px 18px;display:flex;justify-content:space-between;align-items:center;
+}
+.guard-total b{font-family:'IBM Plex Mono',monospace;font-size:20px;color:#B9F5C8}
+.guard-copy li{margin:12px 0;list-style:none;display:flex;gap:10px;font-size:15.5px}
+.guard-copy li::before{content:"✓";color:var(--violet);font-weight:700}
+
+/* ---------- BOTS ---------- */
+.bots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+.bot-card{
+  background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);
+  padding:24px 22px;transition:transform .18s ease, box-shadow .18s ease;
+}
+.bot-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(36,27,62,.12)}
+.bot-card.core{
+  grid-column:1 / -1;background:var(--violet);color:#fff;
+  display:flex;gap:22px;align-items:center;padding:26px 30px;
+}
+.bot-card.core h3{color:#fff}
+.bot-card.core p{color:#E3DAFF}
+.bot-emoji{font-size:28px;margin-bottom:12px;display:block}
+.bot-card.core .bot-emoji{font-size:44px;margin:0}
+.bot-card h3{font-size:17px;margin-bottom:6px}
+.bot-card p{font-size:14px;color:var(--ink-soft)}
+.bot-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--violet);
+  background:#EEE8FF;padding:3px 8px;border-radius:5px;display:inline-block;margin-top:12px;
+}
+.bot-card.core .bot-tag{background:rgba(255,255,255,.16);color:#fff}
+
+/* ---------- COMPARE ---------- */
+.compare-table{
+  width:100%;border-collapse:separate;border-spacing:0;margin-top:40px;
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--hairline);font-size:15px;
+}
+.compare-table th,.compare-table td{padding:16px 20px;text-align:left;vertical-align:top}
+.compare-table thead th{
+  background:var(--violet-night);color:#fff;font-family:'Prompt',sans-serif;font-weight:600;font-size:15px;
+}
+.compare-table thead th:last-child{background:var(--violet)}
+.compare-table tbody tr:nth-child(even){background:var(--paper)}
+.compare-table td:first-child{color:var(--ink-soft);font-size:14px;width:26%}
+.compare-table td:last-child{font-weight:600}
+.compare-table .yes{color:var(--violet-deep)}
+.compare-table .meh{color:#A29ABF}
+
+/* ---------- TRUST ---------- */
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+.trust-card{
+  border-top:3px solid var(--violet);background:var(--card);
+  border-radius:0 0 var(--radius) var(--radius);padding:20px 20px 22px;
+  border-left:1px solid var(--hairline);border-right:1px solid var(--hairline);border-bottom:1px solid var(--hairline);
+}
+.trust-card h3{font-size:15.5px;margin-bottom:6px}
+.trust-card p{font-size:13.5px;color:var(--ink-soft)}
+
+/* ---------- CTA ---------- */
+.cta{background:var(--violet-night);color:#fff;text-align:center;padding:96px 0}
+.cta h2{color:#fff;font-size:clamp(28px,4.5vw,42px)}
+.cta p{color:#C9C2E4;max-width:560px;margin:14px auto 34px}
+.cta .mono-line{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;color:#B9A6FF;margin-top:26px;
+}
+footer{
+  background:var(--violet-night);color:#8F86B3;font-size:13px;
+  border-top:1px solid rgba(255,255,255,.1);padding:26px 0;
+}
+.foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .phone{transform:rotate(0)}
+  .stamp{right:6px}
+  .pain-grid,.how-grid,.bots-grid{grid-template-columns:1fr}
+  .how-step + .how-step{border-left:none;border-top:1px solid var(--hairline);padding-top:30px;margin-top:30px}
+  .guard-grid{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  section{padding:64px 0}
+}
+@media (max-width:520px){
+  .trust-grid{grid-template-columns:1fr}
+  .compare-table{font-size:13.5px}
+  .compare-table th,.compare-table td{padding:12px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 6C13 6 7 15 7 25c0 9 5 17 17 17s17-8 17-17C41 15 35 6 24 6Z" fill="#6C3BF5"/>
+        <path d="M10 12l4 6M38 12l-4 6" stroke="#6C3BF5" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="18" cy="24" r="4.2" fill="#fff"/><circle cx="30" cy="24" r="4.2" fill="#fff"/>
+        <circle cx="18.8" cy="24.8" r="1.9" fill="#241B3E"/><circle cx="29.2" cy="24.8" r="1.9" fill="#241B3E"/>
+        <path d="M18 33c2 2.4 10 2.4 12 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      Monster&nbsp;Act
+    </div>
+    <div class="nav-links">
+      <a href="#how">วิธีทำงาน</a>
+      <a href="#guard">สิ่งที่ระบบกันให้</a>
+      <a href="#bots">ทีมบอท</a>
+      <a href="#compare">เทียบทางเลือก</a>
+    </div>
+    <a class="nav-cta" href="#cta">คุยกับทีม</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">ระบบหลังบ้าน SME บน LINE — โดยทีมบัญชีตัวจริง</span>
+      <h1><span class="fast">AI ทำให้เสร็จเร็ว</span><br>แต่<span class="sign">คุณคือคนเซ็น</span></h1>
+      <p class="lede">Monster Act จัดการงาน HR เงินเดือน เอกสาร และภาษีของบริษัทคุณผ่านแชท LINE ที่พนักงานใช้อยู่แล้ว — ทุกตัวเลขที่เกี่ยวกับเงินและภาษี ผ่านการตรวจโดยนักบัญชีที่ขึ้นทะเบียนก่อนเสมอ ไม่ใช่ AI เดาแล้วให้คุณลุ้น</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#cta">นัดดูระบบจริง 30 นาที</a>
+        <a class="btn-ghost" href="#how">ดูว่าทำงานยังไง ↓</a>
+      </div>
+      <div class="hero-proof">
+        <div><b>3 ปี+</b>รันจริงกับบริษัทลูกค้า</div>
+        <div><b>22 คน/รอบ</b>ส่งสลิปเงินเดือนอัตโนมัติ</div>
+        <div><b>0 บาท</b>เบี้ยปรับภาษีของลูกค้าที่ดูแล</div>
+      </div>
+    </div>
+
+    <div style="position:relative">
+      <div class="phone" role="img" aria-label="ตัวอย่างแชท LINE ของ Monster Act">
+        <div class="phone-screen">
+          <div class="chat-head"><span class="dot"></span> Monster Act · บอทบัญชี</div>
+          <div class="chat-body">
+            <div class="bubble user">จ่ายค่าออกแบบให้คุณต้น 15,000 พรุ่งนี้</div>
+            <div class="bubble bot">รับทราบค่ะ 🟣 เตรียมให้ครบชุดแล้ว — รอคุณกดอนุมัติ</div>
+            <div class="flexcard">
+              <div class="flexcard-head"><span>ใบสำคัญจ่าย PV-069</span><span>รออนุมัติ</span></div>
+              <div class="flexcard-body">
+                <div class="frow"><span>ผู้รับเงิน</span><span>คุณต้น (ฟรีแลนซ์)</span></div>
+                <div class="frow"><span>ค่าบริการ</span><span>15,000.00</span></div>
+                <div class="frow"><span>หัก ณ ที่จ่าย 3%</span><span>-450.00</span></div>
+                <div class="frow"><span>จ่ายสุทธิ</span><span>14,550.00</span></div>
+                <div class="frow"><span>เอกสารแนบ</span><span>50 ทวิ พร้อมออก</span></div>
+              </div>
+              <div class="fnote">🔍 ตรวจแล้วโดย พี่กี้ · Moodata — ยอดปกติ เหมือน 8 ครั้งก่อนหน้า</div>
+              <div class="fbtns">
+                <div class="fbtn no">แก้ไข</div>
+                <div class="fbtn ok">อนุมัติจ่าย</div>
+              </div>
+            </div>
+            <div class="bubble bot">✅ อนุมัติแล้ว — โอนพรุ่งนี้ 09:00 พร้อมส่ง 50 ทวิ ให้คุณต้นทางอีเมลอัตโนมัติ</div>
+          </div>
+        </div>
+      </div>
+      <div class="stamp" aria-hidden="true">
+        <span class="s1">PRE-SIGN</span>
+        <span class="s2">ตรวจแล้ว</span>
+        <span class="s3">MOODATA CO.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= PAIN ================= -->
+<section class="pain">
+  <div class="wrap">
+    <span class="eyebrow">ทำไมต้องมีคนตรวจ</span>
+    <h2>ความผิดพลาดเรื่องภาษี<br>เจ้าของกิจการมองไม่เห็น — จนกว่าจะโดนปรับ</h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <h3>ยื่น VAT ผิดเดือน</h3>
+        <p>ระบบ AI ทั่วไปบอกกำหนดยื่นผิดได้ง่ายๆ และคุณไม่มีทางรู้ว่ามันผิด จนกรมสรรพากรทวง</p>
+        <span class="cost">เบี้ยปรับ 2 เท่า + เงินเพิ่ม 1.5%/เดือน</span>
+      </div>
+      <div class="pain-card">
+        <h3>ลืมหัก ณ ที่จ่าย</h3>
+        <p>จ่ายฟรีแลนซ์ จ่ายค่าเช่า จ่ายค่าโฆษณาต่างประเทศ — แต่ละแบบหักไม่เท่ากัน ใช้แบบยื่นคนละใบ</p>
+        <span class="cost">บริษัทต้องออกภาษีแทน + เงินเพิ่ม</span>
+      </div>
+      <div class="pain-card">
+        <h3>เลขเอกสารกระโดด</h3>
+        <p>ใบกำกับภาษีเลขข้าม เลขซ้ำ แก้ย้อนหลังไม่มีร่องรอย — จุดแรกที่ผู้สอบบัญชีและสรรพากรจับ</p>
+        <span class="cost">งบไม่ผ่าน · โดนตรวจย้อนหลัง</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section id="how">
+  <div class="wrap">
+    <span class="eyebrow">วิธีทำงาน</span>
+    <h2>สามชั้น: AI เตรียม → คนตรวจ → คนมีใบอนุญาตเซ็น</h2>
+    <p class="lede">งานส่วนใหญ่ AI ทำเองได้ทันที ส่วนที่เป็นเงินและภาษีต้องผ่านด่าน PreSign — การตรวจโดยนักบัญชีตัวจริง ก่อนอะไรจะออกจากบริษัทคุณ</p>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-icon">🤖</div>
+        <h3>AI เตรียมทุกอย่าง</h3>
+        <p>รับคำสั่งจากแชท คีย์รายการ คำนวณ VAT / หัก ณ ที่จ่าย / เงินเดือน / OT ตามกฎหมายแรงงาน ออกเลขเอกสารต่อเนื่องไม่ให้กระโดด</p>
+        <span class="how-who">ทำงาน: ตลอด 24 ชม.</span>
+      </div>
+      <div class="how-step">
+        <div class="how-icon">🔍</div>
+        <h3>PreSign — ด่านตรวจก่อนเซ็น</h3>
+        <p>รายการเงินและภาษีทุกใบผ่านสายตานักบัญชี Moodata — ตรวจ treatment ภาษี กำหนดยื่น และความผิดปกติ ที่เจ้าของกิจการตรวจเองไม่ได้</p>
+        <span class="how-who">ทำงาน: ทีมบัญชี Moodata</span>
+      </div>
+      <div class="how-step">
+        <div class="how-icon">🖋️</div>
+        <h3>คนมีใบอนุญาตเซ็น</h3>
+        <p>งบและแบบภาษีเซ็นโดยผู้ทำบัญชีที่ขึ้นทะเบียนตามกฎหมาย — มีชื่อคนรับผิดชอบจริง ไม่ใช่ข้อความปฏิเสธความรับผิดท้ายหน้าจอ</p>
+        <span class="how-who">รับผิดชอบ: ตามกฎหมายบัญชี</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUARD (value made visible) ================= -->
+<section class="guard" id="guard">
+  <div class="wrap">
+    <span class="eyebrow">รายงานประจำเดือน</span>
+    <h2>ทุกเดือน คุณเห็นว่าระบบกันอะไรให้บ้าง</h2>
+    <div class="guard-grid">
+      <div>
+        <p class="lede" style="margin-bottom:10px">ระบบที่ดีที่สุดคือระบบที่ปัญหาไม่เคยเกิด — แต่ถ้าคุณมองไม่เห็น ก็เหมือนไม่มีอยู่ Monster Act จึงสรุปให้ทุกสิ้นเดือน:</p>
+        <ul class="guard-copy">
+          <li>งานที่บอททำจบเองโดยไม่ต้องกวนคุณ</li>
+          <li>จุดผิดพลาดที่ด่าน PreSign ดักไว้ก่อนเกิดความเสียหาย</li>
+          <li>มูลค่าเบี้ยปรับ–เงินเพิ่มที่ประหยัดได้ ตีเป็นตัวเลขบาท</li>
+          <li>กำหนดยื่นภาษีเดือนหน้า พร้อมสถานะเตรียมการ</li>
+        </ul>
+      </div>
+      <div class="guard-card">
+        <div class="guard-card-head">
+          <h3>🛡️ ระบบกันให้เดือนนี้</h3>
+          <span>มิ.ย. 2569</span>
+        </div>
+        <div class="guard-item">
+          <span class="gi">🧾</span>
+          <div><h4>ดักใบกำกับภาษีซื้อใช้สิทธิไม่ได้ 1 ใบ</h4><p>ที่อยู่ผู้ซื้อไม่ตรงจดทะเบียน — ตีกลับให้ vendor แก้ก่อนบันทึก</p></div>
+          <span class="save">กัน ฿3,850</span>
+        </div>
+        <div class="guard-item">
+          <span class="gi">📅</span>
+          <div><h4>เลื่อนคิวยื่น ภ.ง.ด.3 ให้ทันวันที่ 7</h4><p>เอกสารจาก vendor มาช้า — ระบบไล่ตามเองใน LINE จนครบ</p></div>
+          <span class="save">กันเงินเพิ่ม</span>
+        </div>
+        <div class="guard-item">
+          <span class="gi">💸</span>
+          <div><h4>จับยอดจ่ายซ้ำ 1 รายการ</h4><p>ใบแจ้งหนี้เดียวกันถูกส่งเข้ามา 2 รอบ — ระบบจับคู่เลขที่แล้วแจ้งเตือน</p></div>
+          <span class="save">กัน ฿12,840</span>
+        </div>
+        <div class="guard-total">
+          <span>งานที่บอททำจบเอง 47 งาน · รบกวนคุณแค่ 6 ครั้ง</span>
+          <b>฿16,690+</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOTS ================= -->
+<section id="bots">
+  <div class="wrap">
+    <span class="eyebrow">ทีมบอท</span>
+    <h2>บอทหนึ่งตัวต่อหนึ่งงาน — คุยผ่าน LINE เดียว</h2>
+    <p class="lede">ไม่ต้องลงแอปใหม่ ไม่ต้องเทรนพนักงาน — ทุกคนใช้ LINE เป็นอยู่แล้ว</p>
+    <div class="bots-grid">
+      <div class="bot-card core">
+        <span class="bot-emoji">🟣</span>
+        <div>
+          <h3>Monster Core — ตัวกลางสั่งการ</h3>
+          <p>รับทุกคำสั่งจากแชท แล้วส่งต่อให้บอทที่ถูกงาน · จำบริบทบริษัทคุณ · แยกข้อมูลแต่ละบริษัทขาดจากกันเด็ดขาด</p>
+          <span class="bot-tag">multi-tenant · ข้อมูลแยกรายบริษัท</span>
+        </div>
+      </div>
+      <div class="bot-card">
+        <span class="bot-emoji">🧑‍💼</span>
+        <h3>HR Bot</h3>
+        <p>ลางาน · ขอ OT · รับสลิปเงินเดือน — พนักงานกดจากเมนูใน LINE คำนวณ OT ตามกฎหมาย 1× / 1.5× / 3× อัตโนมัติ</p>
+        <span class="bot-tag">รันจริง 3 ปี+ กับลูกค้า</span>
+      </div>
+      <div class="bot-card">
+        <span class="bot-emoji">🧮</span>
+        <h3>Accounting Bot</h3>
+        <p>บันทึกรับ–จ่าย–ปรับปรุง (RV / PV / JV) เลขเอกสารต่อเนื่อง ทุกใบระบุประเภทรายการ ผูกเอกสารอ้างอิงครบสาย</p>
+        <span class="bot-tag">voucher 3 ประเภท · audit-ready</span>
+      </div>
+      <div class="bot-card">
+        <span class="bot-emoji">📄</span>
+        <h3>Document Bot</h3>
+        <p>ออกใบเสนอราคา ใบแจ้งหนี้ หนังสือรับรองหัก ณ ที่จ่าย (50 ทวิ) — ส่งถึงคู่ค้าอัตโนมัติ ฟอนต์ไทยไม่เพี้ยน</p>
+        <span class="bot-tag">50 ทวิ หลายบริษัทในคลิกเดียว</span>
+      </div>
+      <div class="bot-card">
+        <span class="bot-emoji">🗂️</span>
+        <h3>DCC Bot</h3>
+        <p>คุมทะเบียนเอกสาร — ใครแก้อะไร เมื่อไหร่ เวอร์ชันไหน มีร่องรอยหมด ไม่มีไฟล์ "final_v7_ใหม่สุดจริงๆ" อีกต่อไป</p>
+        <span class="bot-tag">document control</span>
+      </div>
+      <div class="bot-card">
+        <span class="bot-emoji">🔍</span>
+        <h3>Audit Bot</h3>
+        <p>ตรวจย้อนอัตโนมัติ — เลขกระโดด ยอดผิดปกติ รายการค้างนาน แล้วส่งเข้าคิว PreSign ให้คนตัดสิน</p>
+        <span class="bot-tag">ป้อนงานให้ด่านตรวจ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="compare" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">เทียบทางเลือก</span>
+    <h2>ซอฟต์แวร์อย่างเดียว vs ซอฟต์แวร์ที่มีคนรับผิดชอบ</h2>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>แอป AI บัญชีทั่วไป</th>
+          <th>Monster Act + Moodata</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>คำนวณ VAT / หัก ณ ที่จ่าย</td>
+          <td class="meh">ทำได้</td>
+          <td class="yes">ทำได้ + ตรวจ treatment ให้ถูกแบบยื่น</td>
+        </tr>
+        <tr>
+          <td>กำหนดยื่นภาษี</td>
+          <td class="meh">แจ้งเตือน — แต่ผิดได้ และคุณไม่รู้</td>
+          <td class="yes">ปฏิทินภาษีตรวจโดยนักบัญชี · พลาดคือเรารับ</td>
+        </tr>
+        <tr>
+          <td>ภาษี vendor ต่างประเทศ<br>(ค่าแอด · SaaS · Cloud)</td>
+          <td class="meh">มักไม่รองรับ ภ.พ.36 / ภ.ง.ด.54</td>
+          <td class="yes">รองรับครบ — ครอบคลุม vendor ที่ SME ไทยจ่ายบ่อย 14 เจ้า</td>
+        </tr>
+        <tr>
+          <td>เมื่อระบบผิด ใครรับผิดชอบ</td>
+          <td class="meh">"ระบบช่วยเตรียม ไม่รับรองแทน" — คุณรับเอง</td>
+          <td class="yes">ผู้ทำบัญชีขึ้นทะเบียนเซ็น — มีชื่อคนรับผิดชอบ</td>
+        </tr>
+        <tr>
+          <td>ช่องทางใช้งาน</td>
+          <td class="meh">เว็บ/แอปใหม่ ต้องเทรนพนักงาน</td>
+          <td class="yes">LINE ที่ทุกคนใช้อยู่แล้ว — เริ่มได้วันนี้</td>
+        </tr>
+        <tr>
+          <td>คนดูแลรู้เรื่องบัญชีจริงไหม</td>
+          <td class="meh">ทีม tech ตอบตาม FAQ</td>
+          <td class="yes">ทีมบัญชี–ภาษีตัวจริง สร้างและดูแลระบบเอง</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= TRUST ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">ความปลอดภัยของข้อมูล</span>
+    <h2>เรื่องเงินต้องโปร่งใส — เรื่องข้อมูลต้องเงียบ</h2>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <h3>🔐 ข้อมูลแยกรายบริษัท</h3>
+        <p>แต่ละบริษัทมีคลังข้อมูลของตัวเอง ไม่ปะปนกับลูกค้ารายอื่นแม้แต่แถวเดียว</p>
+      </div>
+      <div class="trust-card">
+        <h3>📜 ทุกการกระทำมีร่องรอย</h3>
+        <p>ใครอนุมัติ ใครแก้ เมื่อไหร่ ด้วยเหตุผลอะไร — เก็บเป็นบันทึกตรวจสอบย้อนหลังได้ทั้งหมด</p>
+      </div>
+      <div class="trust-card">
+        <h3>🧑‍⚖️ ทำตาม PDPA</h3>
+        <p>ข้อมูลพนักงานและเงินเดือนเข้าถึงได้เฉพาะผู้มีสิทธิตามบทบาท — สลิปของใครถึงคนนั้นเท่านั้น</p>
+      </div>
+      <div class="trust-card">
+        <h3>🚫 เงินไม่มีวัน auto</h3>
+        <p>การจ่ายเงินและการยื่นภาษีต้องมีคนกดอนุมัติเสมอ — ไม่มีข้อยกเว้น ไม่ว่าระบบจะมั่นใจแค่ไหน</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <h2>ให้ AI ทำงาน — ให้คนที่เข้าใจบัญชี<br>เป็นคนเซ็นรับผิดชอบ</h2>
+    <p>นัดคุย 30 นาที — เล่างานหลังบ้านของคุณให้เราฟัง แล้วเราจะให้ดูว่าระบบจริงที่รันกับลูกค้าอยู่ทุกวันหน้าตาเป็นยังไง</p>
+    <a class="btn-primary" href="mailto:hello@moodata.co.th">นัดดูระบบจริง</a>
+    <div class="mono-line">Moodata · เชียงใหม่ · ทีมบัญชี–ภาษีที่สร้างระบบเอง</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2569 Moodata Co., Ltd. — Monster Act</span>
+    <span>AI ทำให้เสร็จเร็ว — แต่คุณคือคนเซ็น</span>
+  </div>
+</footer>
+
+</body>
+</html>
